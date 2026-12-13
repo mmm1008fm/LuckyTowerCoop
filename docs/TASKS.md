@@ -3,28 +3,28 @@
 Each task is self-contained: context, files, commands, completion criterion. Do them one at a time, with a build and an autotest after each.
 
 ## General context
-- Project: `D:\game\LuckyTowerCoop` (a BepInEx/HarmonyX two-player co-op mod for Lucky Tower Ultimate). Game: `D:\game\Lucky.Tower.Ultimate.v1.1.4`.
+- Project: `LuckyTowerCoop` (a BepInEx/HarmonyX two-player co-op mod for Lucky Tower Ultimate). Game: `<GameDir>`.
   The map of the game's classes is `docs/CODE_MAP.md`, the decompiled code is in `decompiled/Assembly-CSharp/`. Plan and status are in `docs/PLAN.md`.
 - Build (deploys the dll into the game; close both game copies first):
   ```powershell
   Get-Process 'Lucky Tower Ultimate' -ErrorAction SilentlyContinue | Stop-Process -Force
-  dotnet build D:\game\LuckyTowerCoop\src\LuckyTowerCoop\LuckyTowerCoop.csproj -c Debug -nologo -v q
+  dotnet build src\LuckyTowerCoop\LuckyTowerCoop.csproj -c Debug -nologo -v q
   ```
 - Autotest (brings up a host + client on one PC over localhost, walks through the rooms, compares object counts):
   ```powershell
-  pwsh D:\game\LuckyTowerCoop\tools\route-test.ps1 -Rooms 40 -Until Balcony
+  pwsh tools\route-test.ps1 -Rooms 40 -Until Balcony
   ```
   The "all good" criterion: in every `entities host=N client=N` line the numbers are equal, at the end `resync: host 0, client 0`, and `errors` contains only `Loading standard input`.
   Lines `unresolved: ... not found here: <path>` show host objects that the client does not have; below them `ls host/client` of the parent is printed.
 - Dev commands for the running copies (host port 47800 → `DevA`, client 47801 → `DevB`):
   ```powershell
-  . D:\game\LuckyTowerCoop\tools\devlib.ps1; DevA 'where'; DevB 'net status'
+  . tools\devlib.ps1; DevA 'where'; DevB 'net status'
   ```
   Useful ones: `where` (players, room), `doors`, `exits`, `rooms` (all tower rooms), `netents` (network entities), `ent <id>`,
   `ls <path from the room root>` (if names contain "/", the separator is "|"), `log N <filter>` (the reply is cut at the UDP ~64 KB limit — always use a filter),
   `tp p1|p2 x y`, `tap p1 up|down|talk|opt1|cancel`, `killall`, `unlock` (raise the door gratings), `free` (remove movement locks),
   `lights out|on`, `net sim <ms>` (ping emulation), `net resync`.
-- Mod log: `D:\game\Lucky.Tower.Ultimate.v1.1.4\BepInEx\LogOutput.log` (host); the client has its own copy, read it via `DevB 'log 50 <filter>'`.
+- Mod log: `<GameDir>\BepInEx\LogOutput.log` (host); the client has its own copy, read it via `DevB 'log 50 <filter>'`.
 - Rules: the host is authoritative, the client is a mirror. World logic on the client is muted by a list of types in `Patches/WorldPatches.cs` (`s_extraTypes`),
   randomness is seeded by a list in `Patches/RandomizerPatches.cs`, objects are registered in `Net/NetHost.cs` (`WorldObjects`).
   Object paths: `Net/NetEntities.cs` → `NetPaths` (the separators are service characters, use `NetPaths.Pretty` for logs).

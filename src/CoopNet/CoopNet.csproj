@@ -17,7 +17,8 @@
     <InvariantGlobalization>true</InvariantGlobalization>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
 
-    <GameDir Condition="'$(GameDir)' == ''">D:\game\Lucky.Tower.Ultimate.v1.1.4</GameDir>
+    <GameDir Condition="'$(GameDir)' == '' and '$(LUCKY_TOWER_GAME_DIR)' != ''">$(LUCKY_TOWER_GAME_DIR)</GameDir>
+    <GameDir Condition="'$(GameDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Lucky Tower Ultimate</GameDir>
     <SidecarDeployDir>$(GameDir)\BepInEx\plugins\LuckyTowerCoop\CoopNet</SidecarDeployDir>
   </PropertyGroup>
 

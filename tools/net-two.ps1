@@ -1,6 +1,6 @@
 ﻿# Online test on one PC: two game copies, A (debug port 47800) is the host, B (47801) is the client over Direct.
 param([switch]$NoBuild)
-$t = $PSScriptRoot; $g = 'D:\game\Lucky.Tower.Ultimate.v1.1.4'
+$t = $PSScriptRoot; $g = $(if ($env:LUCKY_TOWER_GAME_DIR) { $env:LUCKY_TOWER_GAME_DIR } else { 'C:\Program Files (x86)\Steam\steamapps\common\Lucky Tower Ultimate' })
 function devA($c) { & pwsh -NoProfile -File "$t\dev.ps1" $c -Port 47800 }
 function devB($c) { & pwsh -NoProfile -File "$t\dev.ps1" $c -Port 47801 }
 Get-Process 'Lucky Tower Ultimate' -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep -Milliseconds 700

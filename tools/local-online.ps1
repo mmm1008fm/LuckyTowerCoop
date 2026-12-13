@@ -2,7 +2,7 @@
 # HOST on the left (keyboard), CLIENT on the right (gamepad if connected; otherwise each copy only listens for input while focused).
 # After both copies are closed, the game's display settings (fullscreen/resolution) are restored.
 param(
-    [string]$GameDir = 'D:\game\Lucky.Tower.Ultimate.v1.1.4',
+    [string]$GameDir = $(if ($env:LUCKY_TOWER_GAME_DIR) { $env:LUCKY_TOWER_GAME_DIR } else { 'C:\Program Files (x86)\Steam\steamapps\common\Lucky Tower Ultimate' }),
     [ValidateSet('auto', 'keyboard', 'gamepad', 'all')][string]$HostDevice = 'auto',
     [ValidateSet('auto', 'keyboard', 'gamepad', 'all')][string]$ClientDevice = 'auto',
     [switch]$DevServer,   # debug ports 47800/47801 (for autotests)

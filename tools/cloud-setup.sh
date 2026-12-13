@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Setup for a cloud (Linux) session: installs the .NET 8 SDK if missing and checks that CoopNet builds.
-# The plugin itself cannot be built here: it needs the game's assemblies (see CLAUDE.md).
+# The plugin itself cannot be built here: it needs the game's assemblies (see README.md).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 if ! command -v dotnet >/dev/null 2>&1; then

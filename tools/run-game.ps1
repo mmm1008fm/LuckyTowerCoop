@@ -1,5 +1,5 @@
 ﻿# Launch the game for autotests: kills the old process, starts it, waits for the main menu.
-param([string]$GameDir = 'D:\game\Lucky.Tower.Ultimate.v1.1.4', [int]$TimeoutSec = 90)
+param([string]$GameDir = $(if ($env:LUCKY_TOWER_GAME_DIR) { $env:LUCKY_TOWER_GAME_DIR } else { 'C:\Program Files (x86)\Steam\steamapps\common\Lucky Tower Ultimate' }), [int]$TimeoutSec = 90)
 $dev = Join-Path $PSScriptRoot 'dev.ps1'
 Get-Process 'Lucky Tower Ultimate' -ErrorAction SilentlyContinue | Stop-Process -Force
 Start-Sleep -Milliseconds 500

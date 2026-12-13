@@ -1,6 +1,6 @@
 ﻿# Build the distribution archive: Release plugin + CoopNet + BepInEx + installer.
 # Result: dist\LuckyTowerCoop_<version>.zip  (contents: Install.cmd, Uninstall.cmd, README.txt, installer\, payload\)
-param([string]$GameDir = 'D:\game\Lucky.Tower.Ultimate.v1.1.4')
+param([string]$GameDir = $(if ($env:LUCKY_TOWER_GAME_DIR) { $env:LUCKY_TOWER_GAME_DIR } else { 'C:\Program Files (x86)\Steam\steamapps\common\Lucky Tower Ultimate' }))
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 
